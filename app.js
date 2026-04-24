@@ -185,22 +185,7 @@ readMoreBtn.addEventListener('click', () => {
 });
 
 /* ─── Voice Playback ────────────────────────────────────── */
-const voiceBtn = document.getElementById('voice-btn');
-voiceBtn.addEventListener('click', () => {
-  if (!('speechSynthesis' in window)) return;
-  window.speechSynthesis.cancel();
-  const utter = new SpeechSynthesisUtterance(
-    'My dearest Krithika. Every year you grow more beautiful — not just in face, but in spirit, in grace, in the warmth you carry into every room. Loving you is the greatest privilege of my life. Happy Birthday, my love.'
-  );
-  utter.rate  = 0.82;
-  utter.pitch = 1.05;
-  const voices = window.speechSynthesis.getVoices();
-  const female = voices.find(v => v.name.toLowerCase().includes('female') || v.name.toLowerCase().includes('samantha') || v.name.toLowerCase().includes('victoria'));
-  if (female) utter.voice = female;
-  window.speechSynthesis.speak(utter);
-  voiceBtn.textContent = '🔊 Speaking...';
-  utter.onend = () => { voiceBtn.textContent = '🔊 Hear My Heart'; };
-});
+
 
 /* ─── Lightbox (Polaroids) ──────────────────────────────── */
 const lightbox = document.getElementById('lightbox');
