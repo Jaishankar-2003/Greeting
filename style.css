@@ -652,3 +652,619 @@ button { cursor: none; font-family: inherit; }
   .gallery-grid { grid-template-columns: 1fr 1fr; gap: 1.5rem; }
   .hero-name { font-size: clamp(3.5rem, 18vw, 6rem); }
 }
+
+/* ═══════════════════════════════════════════════════════════
+   NEW FEATURES — Enhancement Pack
+═══════════════════════════════════════════════════════════ */
+
+/* ── Feature 11: Name Glow ──────────────────────────────── */
+.name-glow {
+  text-shadow:
+    0 0 12px rgba(248,165,194,0.9),
+    0 0 40px rgba(232,67,147,0.7),
+    0 0 80px rgba(192,57,43,0.4);
+  animation: nameGlowPulse 3s ease-in-out infinite alternate;
+}
+@keyframes nameGlowPulse {
+  from { text-shadow: 0 0 12px rgba(248,165,194,0.8), 0 0 40px rgba(232,67,147,0.6); }
+  to   { text-shadow: 0 0 28px rgba(248,165,194,1),   0 0 80px rgba(232,67,147,1),   0 0 140px rgba(192,57,43,0.6); }
+}
+.name-glow:hover {
+  text-shadow:
+    0 0 40px rgba(248,165,194,1),
+    0 0 100px rgba(232,67,147,1),
+    0 0 180px rgba(192,57,43,0.8);
+  transition: text-shadow 0.4s;
+}
+
+/* ── Feature 1: Unlock Screen ───────────────────────────── */
+.unlock-screen {
+  position: fixed; inset: 0; z-index: 10000;
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #0d0208, #1e0a16, #0a0014);
+  transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out);
+}
+.unlock-screen.unlocking {
+  opacity: 0;
+  transform: scale(1.06);
+  pointer-events: none;
+}
+#unlock-particles {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%; pointer-events: none;
+}
+.unlock-box {
+  position: relative; z-index: 2;
+  padding: 3.5rem 3rem;
+  text-align: center;
+  max-width: 460px;
+  width: 90%;
+  animation: surpriseBoxIn 1s var(--ease-out) 0.3s both;
+}
+.unlock-lock-icon {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+  display: block;
+  transition: transform 0.5s var(--ease-out);
+  animation: lockFloat 3s ease-in-out infinite;
+}
+@keyframes lockFloat {
+  0%,100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}
+.unlock-lock-icon.unlocked {
+  animation: unlockPop 0.6s var(--ease-out) both;
+  filter: drop-shadow(0 0 20px rgba(232,67,147,1));
+}
+@keyframes unlockPop {
+  0%  { transform: scale(1) rotate(0deg); }
+  40% { transform: scale(1.5) rotate(-15deg); }
+  70% { transform: scale(0.9) rotate(8deg); }
+  100%{ transform: scale(1.2) rotate(0deg); }
+}
+.unlock-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  font-weight: 300;
+  color: var(--cream);
+  margin-bottom: 0.5rem;
+}
+.unlock-sub {
+  font-size: 0.9rem;
+  color: rgba(255,245,247,0.6);
+  margin-bottom: 2rem;
+}
+.unlock-input-wrap {
+  display: flex; gap: 0.75rem;
+  flex-wrap: wrap; justify-content: center;
+}
+.unlock-input {
+  flex: 1; min-width: 180px;
+  padding: 0.85rem 1.2rem;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid var(--glass-border);
+  border-radius: 50px;
+  color: var(--cream);
+  font-size: 1rem;
+  font-family: var(--font-sans);
+  text-align: center;
+  transition: border-color 0.3s, box-shadow 0.3s;
+  cursor: text;
+}
+.unlock-input:focus {
+  outline: none;
+  border-color: var(--rose);
+  box-shadow: 0 0 20px rgba(232,67,147,0.4);
+}
+.unlock-input.shake {
+  animation: inputShake 0.5s both;
+  border-color: #e74c3c;
+}
+@keyframes inputShake {
+  0%,100% { transform: translateX(0); }
+  20%      { transform: translateX(-10px); }
+  40%      { transform: translateX(10px); }
+  60%      { transform: translateX(-8px); }
+  80%      { transform: translateX(8px); }
+}
+.unlock-btn {
+  padding: 0.85rem 1.8rem;
+  background: linear-gradient(135deg, var(--rose), var(--deep-red));
+  border: none; border-radius: 50px;
+  color: #fff; font-size: 1rem; font-weight: 600;
+  transition: transform 0.3s, box-shadow 0.3s;
+  box-shadow: 0 4px 20px rgba(232,67,147,0.5);
+}
+.unlock-btn:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 12px 36px rgba(232,67,147,0.7); }
+.unlock-error {
+  color: #ff6b8a;
+  font-size: 0.9rem;
+  margin-top: 1rem;
+  animation: fadeIn 0.4s both;
+}
+.unlock-hint {
+  font-size: 0.75rem;
+  color: rgba(255,245,247,0.3);
+  margin-top: 1.5rem;
+  font-style: italic;
+}
+
+/* ── Feature 2: Cinematic Intro ─────────────────────────── */
+.cinematic-intro {
+  position: fixed; inset: 0; z-index: 9000;
+  background: #000;
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column;
+}
+#intro-particles {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%; pointer-events: none;
+}
+.intro-text-wrap {
+  position: relative; z-index: 2;
+  text-align: center; padding: 2rem;
+}
+.intro-line {
+  font-family: var(--font-serif);
+  font-size: clamp(1.3rem, 4vw, 2.2rem);
+  font-weight: 300;
+  font-style: italic;
+  color: var(--cream);
+  opacity: 0;
+  margin: 0.8rem 0;
+  line-height: 1.6;
+  transition: opacity 1.5s ease, transform 1.5s var(--ease-out);
+  transform: translateY(20px);
+}
+.intro-line.show { opacity: 1; transform: translateY(0); }
+.intro-line.hide { opacity: 0; transform: translateY(-20px); }
+.intro-skip {
+  position: absolute; bottom: 2rem; right: 2rem; z-index: 3;
+  color: rgba(255,245,247,0.4);
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  cursor: none;
+  transition: color 0.3s;
+  padding: 0.5rem 1rem;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 50px;
+}
+.intro-skip:hover { color: var(--blush); border-color: var(--rose); }
+
+/* ── Feature 3: Love Letter Generator ──────────────────── */
+.love-letter-wrap {
+  text-align: center;
+  margin-top: 2rem;
+}
+.gen-letter-btn {
+  padding: 0.85rem 2.4rem;
+  background: linear-gradient(135deg, var(--lavender), var(--purple));
+  border: none; border-radius: 50px;
+  color: #fff; font-size: 1rem; font-weight: 600;
+  box-shadow: 0 4px 20px rgba(108,92,231,0.4);
+  transition: transform 0.3s var(--ease-out), box-shadow 0.3s;
+}
+.gen-letter-btn:hover { transform: translateY(-4px) scale(1.05); box-shadow: 0 12px 40px rgba(108,92,231,0.65); }
+.gen-letter-box {
+  max-width: 680px;
+  margin: 1.8rem auto 0;
+  padding: 2.2rem 2.5rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.gen-letter-box::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(162,155,254,0.08), rgba(232,67,147,0.08));
+  border-radius: 20px;
+  animation: letterGlow 3s ease-in-out infinite alternate;
+}
+@keyframes letterGlow {
+  from { opacity: 0.5; }
+  to   { opacity: 1; }
+}
+.gen-letter-text {
+  font-family: var(--font-serif);
+  font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+  font-style: italic;
+  font-weight: 300;
+  color: var(--cream);
+  line-height: 1.9;
+  position: relative; z-index: 1;
+  animation: letterReveal 0.8s var(--ease-out) both;
+}
+@keyframes letterReveal {
+  from { opacity: 0; transform: translateY(16px); filter: blur(6px); }
+  to   { opacity: 1; transform: translateY(0);    filter: blur(0); }
+}
+
+/* ── Feature 7: Relationship Time Counter ───────────────── */
+.time-counter-section {
+  background: linear-gradient(160deg, #0d0208 0%, #1e0a16 50%, #0a0014 100%);
+  text-align: center;
+}
+.time-tagline {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.2rem;
+  color: var(--rose-gold);
+  margin-bottom: 2rem;
+  margin-top: -1.5rem;
+}
+.time-grid {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.time-box {
+  min-width: 140px;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  transition: transform 0.3s var(--ease-out);
+  position: relative;
+  overflow: hidden;
+}
+.time-box::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at center, rgba(232,67,147,0.07), transparent 70%);
+  animation: timePulse 2s ease-in-out infinite alternate;
+}
+@keyframes timePulse {
+  from { opacity: 0.5; }
+  to   { opacity: 1; }
+}
+.time-box:hover { transform: translateY(-6px) scale(1.05); }
+.time-num {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: clamp(2.8rem, 7vw, 4.5rem);
+  font-weight: 300;
+  color: var(--blush);
+  text-shadow: 0 0 30px rgba(248,165,194,0.7);
+  transition: all 0.5s var(--ease-out);
+}
+.time-num.counting { color: var(--rose); transform: scale(1.1); }
+.time-box label {
+  font-size: 0.75rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(255,245,247,0.55);
+  margin-top: 0.5rem;
+  display: block;
+}
+
+/* ── Feature 4: Star Map ────────────────────────────────── */
+.starmap-section {
+  background: radial-gradient(ellipse at center, #0e0520 0%, #060010 100%);
+  text-align: center;
+}
+.starmap-sub {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.1rem;
+  color: rgba(255,245,247,0.6);
+  margin-top: -1.5rem;
+  margin-bottom: 2rem;
+}
+.starmap-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 0 60px rgba(162,155,254,0.2), 0 0 120px rgba(108,92,231,0.1);
+  border: 1px solid rgba(162,155,254,0.15);
+}
+#starmap-canvas {
+  display: block;
+  width: 100%;
+  height: 480px;
+  cursor: none;
+}
+.star-popup {
+  position: absolute;
+  padding: 1.4rem 1.8rem;
+  max-width: 260px;
+  transform: translate(-50%, -130%);
+  z-index: 10;
+  pointer-events: none;
+  text-align: center;
+  animation: starPopIn 0.4s var(--ease-out) both;
+}
+.star-popup.visible { pointer-events: auto; }
+@keyframes starPopIn {
+  from { opacity: 0; transform: translate(-50%, -110%) scale(0.8); }
+  to   { opacity: 1; transform: translate(-50%, -130%) scale(1); }
+}
+.star-popup p {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--cream);
+  line-height: 1.6;
+}
+#star-popup-close {
+  display: block;
+  margin: 0.8rem auto 0;
+  background: none;
+  border: 1px solid var(--glass-border);
+  border-radius: 50px;
+  color: var(--blush);
+  padding: 0.3rem 1rem;
+  font-size: 0.8rem;
+  pointer-events: auto;
+  transition: background 0.3s;
+}
+#star-popup-close:hover { background: var(--rose); color: #fff; }
+
+/* ── Feature 5: Heart Catch Game ────────────────────────── */
+.game-section {
+  background: linear-gradient(160deg, #1a0010 0%, #2d0a20 50%, #1a0010 100%);
+  text-align: center;
+}
+.game-sub {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.1rem;
+  color: rgba(255,245,247,0.6);
+  margin-top: -1.5rem;
+  margin-bottom: 2rem;
+}
+.game-ui { max-width: 700px; margin: 0 auto; }
+.game-stats {
+  display: flex; justify-content: space-between;
+  padding: 0.8rem 1.5rem;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px 12px 0 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--blush);
+}
+.game-arena {
+  position: relative;
+  width: 100%;
+  height: 420px;
+  border-radius: 0 0 20px 20px;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(45,10,32,0.6), rgba(10,2,6,0.9));
+}
+.game-start-overlay {
+  position: absolute; inset: 0; z-index: 10;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 1.2rem;
+  background: rgba(10,2,6,0.75);
+  backdrop-filter: blur(6px);
+}
+.game-start-overlay p {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.4rem;
+  color: var(--cream);
+}
+.game-start-overlay .surprise-btn {
+  opacity: 1; animation: none;
+}
+.game-heart {
+  position: absolute;
+  font-size: 2rem;
+  cursor: none;
+  user-select: none;
+  transition: transform 0.15s;
+  filter: drop-shadow(0 0 8px rgba(232,67,147,0.7));
+  animation: heartFall linear forwards;
+}
+.game-heart:hover { transform: scale(1.3); }
+@keyframes heartFall {
+  from { top: -60px; opacity: 1; }
+  to   { top: 110%; opacity: 0.4; }
+}
+.game-heart.caught {
+  animation: heartCaught 0.4s var(--ease-out) forwards;
+  pointer-events: none;
+}
+@keyframes heartCaught {
+  0%   { transform: scale(1); opacity: 1; }
+  50%  { transform: scale(2.5); opacity: 0.9; }
+  100% { transform: scale(0) translateY(-60px); opacity: 0; }
+}
+.game-final-score {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  color: var(--blush);
+}
+
+/* ── Feature 6: Hidden Messages ─────────────────────────── */
+.hidden-heart {
+  position: absolute;
+  font-size: 1.4rem;
+  cursor: none;
+  z-index: 5;
+  opacity: 0.5;
+  animation: hiddenPulse 2.5s ease-in-out infinite;
+  filter: drop-shadow(0 0 6px rgba(232,67,147,0.6));
+  transition: opacity 0.3s, transform 0.3s;
+}
+.hidden-heart:hover { opacity: 1; transform: scale(1.4); }
+.h-heart-1 { bottom: 15%; left: 6%; }
+.h-heart-2 { bottom: 10%; right: 8%; }
+.h-heart-footer { top: 20px; left: 50%; transform: translateX(-50%); }
+@keyframes hiddenPulse {
+  0%,100% { opacity: 0.35; filter: drop-shadow(0 0 4px rgba(232,67,147,0.4)); }
+  50%      { opacity: 0.8;  filter: drop-shadow(0 0 14px rgba(232,67,147,0.9)); }
+}
+.polaroid-secret-icon {
+  position: absolute;
+  top: 8px; right: 8px;
+  font-size: 0.85rem;
+  opacity: 0.4;
+  transition: opacity 0.3s;
+  cursor: none;
+}
+.polaroid:hover .polaroid-secret-icon { opacity: 1; }
+.hidden-toast {
+  position: fixed;
+  bottom: 30px; left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: rgba(30,5,20,0.95);
+  border: 1px solid var(--rose);
+  border-radius: 16px;
+  padding: 1rem 2rem;
+  max-width: 380px;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--cream);
+  z-index: 8000;
+  box-shadow: 0 4px 30px rgba(232,67,147,0.4);
+  transition: opacity 0.5s, transform 0.5s;
+  opacity: 0;
+  pointer-events: none;
+}
+.hidden-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ── Feature 8: Name Reveal Overlay ─────────────────────── */
+.name-reveal-overlay {
+  position: fixed; inset: 0; z-index: 4000;
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column;
+  background: rgba(6,0,10,0.96);
+  backdrop-filter: blur(12px);
+}
+#reveal-fireworks-canvas {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%; pointer-events: none;
+}
+.name-reveal-content {
+  position: relative; z-index: 2;
+  text-align: center;
+}
+.reveal-name {
+  font-family: var(--font-script);
+  font-size: clamp(5rem, 18vw, 12rem);
+  color: var(--cream);
+  line-height: 1;
+  animation: revealNameIn 1.2s var(--ease-out) 0.4s both;
+}
+@keyframes revealNameIn {
+  from { opacity: 0; transform: scale(0.5) translateY(60px); filter: blur(30px); }
+  to   { opacity: 1; transform: scale(1) translateY(0);      filter: blur(0); }
+}
+.reveal-sub {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1rem, 3vw, 1.6rem);
+  color: var(--rose-gold);
+  margin-top: 1rem;
+  animation: fadeIn 1s 1.6s both;
+}
+.close-reveal-btn {
+  position: absolute;
+  top: 20px; right: 20px;
+  background: transparent;
+  border: 1px solid var(--glass-border);
+  border-radius: 50px;
+  color: var(--blush);
+  padding: 0.5rem 1.2rem;
+  font-size: 0.9rem;
+  z-index: 3;
+  transition: background 0.3s;
+}
+.close-reveal-btn:hover { background: var(--rose); color: #fff; }
+
+/* ── Hero Buttons Row ────────────────────────────────────── */
+.hero-btns {
+  display: flex; gap: 1rem;
+  justify-content: center; flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeIn 1s 2.7s both;
+}
+.outline-btn {
+  padding: 0.85rem 2.2rem;
+  background: transparent;
+  border: 1.5px solid rgba(248,165,194,0.5);
+  border-radius: 50px;
+  color: var(--blush);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  transition: background 0.3s, border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+  box-shadow: 0 0 20px rgba(248,165,194,0.1);
+}
+.outline-btn:hover {
+  background: rgba(248,165,194,0.1);
+  border-color: var(--blush);
+  box-shadow: 0 0 30px rgba(248,165,194,0.4);
+  transform: translateY(-3px);
+}
+
+/* ── Feature 9: Final Surprise Overlay ──────────────────── */
+.final-surprise-btn {
+  margin-top: 2.5rem;
+  padding: 0.85rem 2.4rem;
+  background: linear-gradient(135deg, var(--purple), var(--rose));
+  border: none; border-radius: 50px;
+  color: #fff; font-size: 1rem; font-weight: 600;
+  box-shadow: 0 4px 24px rgba(108,92,231,0.5);
+  transition: transform 0.3s var(--ease-out), box-shadow 0.3s;
+  opacity: 0;
+}
+.final-surprise-btn:hover { transform: translateY(-4px) scale(1.06); box-shadow: 0 14px 44px rgba(108,92,231,0.7); }
+.final-overlay {
+  position: fixed; inset: 0; z-index: 5000;
+  background: #000;
+  display: flex; align-items: center; justify-content: center;
+}
+.final-content { text-align: center; padding: 2rem; max-width: 700px; }
+.final-line {
+  font-family: var(--font-serif);
+  font-size: clamp(1.3rem, 4vw, 2.2rem);
+  font-style: italic; font-weight: 300;
+  color: var(--cream);
+  opacity: 0;
+  margin: 0.5rem 0;
+  transition: opacity 1.5s ease, transform 1.5s var(--ease-out);
+  transform: translateY(20px);
+}
+.final-line.show { opacity: 1; transform: translateY(0); }
+.final-message-box {
+  padding: 2.5rem 3rem;
+  margin-top: 2rem;
+  animation: surpriseBoxIn 0.8s var(--ease-out) both;
+}
+.final-title {
+  font-family: var(--font-script);
+  font-size: 3rem;
+  color: var(--blush);
+  margin-bottom: 1.2rem;
+}
+.final-body {
+  font-family: var(--font-serif);
+  font-style: italic; font-weight: 300;
+  font-size: 1.1rem;
+  color: var(--cream);
+  line-height: 1.95;
+}
+
+/* ── Feature 10: Scroll Sync bg ─────────────────────────── */
+body { transition: background-color 0.6s ease; }
+
+/* ── Responsive extras ───────────────────────────────────── */
+@media (max-width: 768px) {
+  .unlock-box { padding: 2.5rem 1.5rem; }
+  .gen-letter-box { padding: 1.5rem; }
+  #starmap-canvas { height: 320px; }
+  .game-arena { height: 340px; }
+  .time-box { min-width: 110px; padding: 1.5rem 1rem; }
+  .final-message-box { padding: 1.8rem 1.5rem; }
+  .reveal-name { font-size: clamp(4rem, 20vw, 8rem); }
+}
+
