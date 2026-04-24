@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, Krithika ❤️ | Forever Yours, Jaishankar</title>
+  <meta name="description" content="A cinematic birthday love letter from Jaishankar to Krithika — magical, personal, and unforgettable." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Custom Cursor -->
+  <div id="cursor" aria-hidden="true"></div>
+  <div id="cursor-trail-container" aria-hidden="true"></div>
+
+  <!-- Music Control -->
+  <button id="music-btn" aria-label="Toggle music" title="Toggle Music">
+    <span id="music-icon">🎵</span>
+  </button>
+
+  <!-- ═══════════════════════════════════════ HERO ═══════════════════════════════════════ -->
+  <section id="hero" class="hero">
+    <canvas id="particles-canvas"></canvas>
+    <div class="hero-bg-overlay"></div>
+
+    <div class="hero-content">
+      <p class="hero-pretext reveal-fade">A love letter for</p>
+      <h1 class="hero-name glow-text">Krithika</h1>
+      <h2 class="hero-title reveal-slide">Happy Birthday, My Love ❤️</h2>
+      <p class="hero-sub reveal-fade-delay">Forever yours, <em>Jaishankar</em></p>
+      <div class="hero-divider"></div>
+      <button id="open-surprise-btn" class="surprise-btn" aria-label="Open your surprise">
+        Open Your Surprise 🎁
+      </button>
+    </div>
+
+    <div class="scroll-indicator" aria-hidden="true">
+      <span>Scroll</span>
+      <div class="scroll-arrow"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════ MESSAGE ═══════════════════════════════════ -->
+  <section id="message" class="section message-section">
+    <div class="section-inner">
+      <p class="section-label aos-fade-up">From My Heart</p>
+      <h2 class="section-title aos-fade-up">Words I Could Never Say Enough</h2>
+      <div class="message-card glass-card aos-fade-up">
+        <div class="quote-mark">"</div>
+        <p id="typed-text" class="typed-message"></p>
+        <div id="read-more-container" class="read-more-container hidden">
+          <p class="extra-message">
+            You are not just my wife — you are my home, my peace, my greatest adventure. Every morning I wake up next to you, I feel like the luckiest person alive. Your laughter is my favorite song, your smile is my favorite view, and your love is the greatest gift life has ever given me.
+          </p>
+        </div>
+        <button id="read-more-btn" class="read-more-btn" aria-label="Read more">Read More ↓</button>
+        <div class="quote-mark right">"</div>
+      </div>
+      <div class="voice-btn-wrap aos-fade-up">
+        <button id="voice-btn" class="voice-btn" aria-label="Hear the message">🔊 Hear My Heart</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════ GALLERY ════════════════════════════════════ -->
+  <section id="gallery" class="section gallery-section">
+    <div class="section-inner">
+      <p class="section-label aos-fade-up">Our Story in Frames</p>
+      <h2 class="section-title aos-fade-up">A Gallery of Us ✨</h2>
+      <div class="gallery-grid">
+        <div class="polaroid aos-fade-up" data-caption="The day our forever began 💫">
+          <div class="polaroid-img" style="background: linear-gradient(135deg,#f8a5c2,#f7819f,#c0392b);"></div>
+          <p class="polaroid-caption">The day our forever began 💫</p>
+        </div>
+        <div class="polaroid aos-fade-up" data-caption="Our first adventure together 🌄" style="--rotate: 2deg;">
+          <div class="polaroid-img" style="background: linear-gradient(135deg,#a29bfe,#fd79a8,#e17055);"></div>
+          <p class="polaroid-caption">Our first adventure together 🌄</p>
+        </div>
+        <div class="polaroid aos-fade-up" data-caption="Dancing in the rain ☔" style="--rotate: -1.5deg;">
+          <div class="polaroid-img" style="background: linear-gradient(135deg,#fab1d3,#e84393,#8e44ad);"></div>
+          <p class="polaroid-caption">Dancing in the rain ☔</p>
+        </div>
+        <div class="polaroid aos-fade-up" data-caption="The night sky was ours 🌙" style="--rotate: 2.5deg;">
+          <div class="polaroid-img" style="background: linear-gradient(135deg,#fdcb6e,#e17055,#d63031);"></div>
+          <p class="polaroid-caption">The night sky was ours 🌙</p>
+        </div>
+        <div class="polaroid aos-fade-up" data-caption="Every ordinary day with you ❤️" style="--rotate: -2deg;">
+          <div class="polaroid-img" style="background: linear-gradient(135deg,#fd79a8,#6c5ce7,#a29bfe);"></div>
+          <p class="polaroid-caption">Every ordinary day with you ❤️</p>
+        </div>
+        <div class="polaroid aos-fade-up" data-caption="Our happiest moment 🎉" style="--rotate: 1deg;">
+          <div class="polaroid-img" style="background: linear-gradient(135deg,#e84393,#f8a5c2,#fdcb6e);"></div>
+          <p class="polaroid-caption">Our happiest moment 🎉</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════ TIMELINE ══════════════════════════════════ -->
+  <section id="timeline" class="section timeline-section">
+    <div class="section-inner">
+      <p class="section-label aos-fade-up">Our Journey</p>
+      <h2 class="section-title aos-fade-up">Milestones of Love 💍</h2>
+      <div class="timeline">
+        <div class="timeline-item aos-timeline" data-side="left">
+          <div class="timeline-dot">❤️</div>
+          <div class="timeline-card glass-card">
+            <span class="timeline-year">The Beginning</span>
+            <h3>The Day I Met You</h3>
+            <p>The universe quietly rearranged itself the moment our paths crossed. I didn't know it yet, but everything was about to change.</p>
+          </div>
+        </div>
+        <div class="timeline-item aos-timeline" data-side="right">
+          <div class="timeline-dot">🌟</div>
+          <div class="timeline-card glass-card">
+            <span class="timeline-year">Chapter Two</span>
+            <h3>Our First Trip Together</h3>
+            <p>Miles became memories. Every destination was beautiful, but the best view was always you.</p>
+          </div>
+        </div>
+        <div class="timeline-item aos-timeline" data-side="left">
+          <div class="timeline-dot">💍</div>
+          <div class="timeline-card glass-card">
+            <span class="timeline-year">The Promise</span>
+            <h3>I Said Forever</h3>
+            <p>With a trembling heart and the clearest mind I've ever had, I promised you all of me — forever and beyond.</p>
+          </div>
+        </div>
+        <div class="timeline-item aos-timeline" data-side="right">
+          <div class="timeline-dot">🎉</div>
+          <div class="timeline-card glass-card">
+            <span class="timeline-year">Every Day</span>
+            <h3>Our Happiest Moment</h3>
+            <p>It wasn't one grand moment. It's every quiet morning, every shared laugh, every time your hand finds mine.</p>
+          </div>
+        </div>
+        <div class="timeline-item aos-timeline" data-side="left">
+          <div class="timeline-dot">✈️</div>
+          <div class="timeline-card glass-card">
+            <span class="timeline-year">Adventures</span>
+            <h3>The World With You</h3>
+            <p>Every new place felt like home because you were there. You are my favorite place in all the world.</p>
+          </div>
+        </div>
+        <div class="timeline-item aos-timeline" data-side="right">
+          <div class="timeline-dot">🌸</div>
+          <div class="timeline-card glass-card">
+            <span class="timeline-year">Today</span>
+            <h3>Your Birthday 🎂</h3>
+            <p>Another year of you — more beautiful, more radiant, more everything. Happy Birthday, my love. Here's to forever.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════ COUNTDOWN ════════════════════════════════ -->
+  <section id="countdown" class="section countdown-section">
+    <div class="section-inner">
+      <p class="section-label aos-fade-up">Counting Down</p>
+      <h2 class="section-title aos-fade-up">Until Your Next Birthday 🎂</h2>
+      <div class="countdown-grid aos-fade-up">
+        <div class="countdown-box glass-card"><span id="cd-days">--</span><label>Days</label></div>
+        <div class="countdown-box glass-card"><span id="cd-hours">--</span><label>Hours</label></div>
+        <div class="countdown-box glass-card"><span id="cd-mins">--</span><label>Minutes</label></div>
+        <div class="countdown-box glass-card"><span id="cd-secs">--</span><label>Seconds</label></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════ FOOTER ═══════════════════════════════════ -->
+  <footer id="footer" class="footer">
+    <canvas id="footer-hearts-canvas"></canvas>
+    <div class="footer-content aos-fade-up">
+      <p class="footer-quote">
+        "No matter where life takes us, my heart will always belong to you."
+      </p>
+      <p class="footer-sign">Forever yours, <em>Jaishankar</em> ❤️</p>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════════════════════ SURPRISE OVERLAY ═════════════════════════ -->
+  <div id="surprise-overlay" class="surprise-overlay hidden" aria-hidden="true">
+    <canvas id="confetti-canvas"></canvas>
+    <div class="surprise-box glass-card">
+      <div class="surprise-hearts" id="surprise-hearts"></div>
+      <h2 class="surprise-title">For You, My Love 💝</h2>
+      <p class="surprise-message">
+        "You are the best thing that ever happened to me.<br/>
+        My heart chose you — and it would choose you again,<br/>
+        in every lifetime, in every universe.<br/><br/>
+        Happy Birthday, <strong>Krithika</strong>. 🌸"
+      </p>
+      <button id="close-surprise-btn" class="close-surprise-btn" aria-label="Close surprise">✕ Close</button>
+    </div>
+  </div>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox hidden" aria-hidden="true">
+    <div class="lightbox-overlay"></div>
+    <div class="lightbox-content">
+      <div id="lightbox-img" class="lightbox-img"></div>
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+      <button id="lightbox-close" class="lightbox-close" aria-label="Close lightbox">✕</button>
+    </div>
+  </div>
+
+  <audio id="bg-music" loop preload="none">
+    <!-- Royalty-free music can be added via src -->
+  </audio>
+
+  <script src="app.js"></script>
+</body>
+</html>
